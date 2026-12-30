@@ -177,6 +177,21 @@ BASE=https://govjobpulse-hk.vercel.app OUT=downloads PREFIX=govjobpulse-hk node 
 
 檢查 `/api/vacancies`（200、`source: "live"`、`x-vercel-id` 顯示 `hkg1`、快取 header）、三個視口截圖（`downloads/govjobpulse-hk-{desktop,tablet,mobile}.png`，2x）、桌面操作（篩選／搜尋／排序／時薪制／急單／詳情＋G.F. 340／追蹤板 reload 持久化／English／重新整理），結果寫入 `work/govjob/live-report.json`。
 
+### 上線實測結果（2026-12-30 09:29 HKT）
+
+| 檢查 | 結果 |
+| --- | --- |
+| `GET https://govjobpulse-hk.vercel.app/api/vacancies` | ✅ **200**、`source: "live"`、`updatedAt: 2026-12-30 09:15:00`、**53** 個空缺（公務員 22／NCSC 27／其他 4）、急單 13、平均月薪 HK$53,912、25 個部門；`x-vercel-id: pdx1::hkg1::…`（function 喺 **hkg1**）、`x-vercel-cache: HIT`、`content-encoding: br`、首測 208 ms |
+| 三視口（1440×900／980×1400／390×844） | ✅ 全部 HTTP 200、`mode: live`、中文品牌 `香港政府筍工實況通`（left 108／80／62、top 11）、53 張卡、2 張 Recharts 圖、0 console error／0 hydration／0 pageerror、0 水平溢出（`scrollWidth == clientWidth`） |
+| 桌面操作（live） | ✅ 公務員 22 → ＋大學學位 6 → 重設 → 部門「衞生署」12 → 搜尋「醫生」10 → 薪金高→低 `HK$139,825/月` → 時薪制 `HK$768/時` → 急單 13 → 詳情＋G.F. 340 連結 `https://www.csb.gov.hk/tc_chi/recruit/application/330.html`＋6 項證明文件清單 → 收藏／已交 G.F. 340／reload 後仍保留 → 移除 → English `Showing 53 / 53 posts` → 重新整理後 `mode: live` |
+| 截圖（2x） | `downloads/govjobpulse-hk-desktop.png`（2880×1800）、`downloads/govjobpulse-hk-mobile.png`（780×1688）、`downloads/govjobpulse-hk-tablet.png`（1960×2800）；另有 `govjobpulse-hk-desktop-detail.png`、`govjobpulse-hk-desktop-tracker.png`、`govjobpulse-hk-desktop-en.png`（已 copy 去 `docs/`） |
+
+![GovJobPulse HK detail](docs/govjobpulse-hk-desktop-detail.png)
+
+<p>
+  <img src="docs/govjobpulse-hk-desktop-tracker.png" width="520" alt="GovJobPulse HK tracker" />
+</p>
+
 ---
 
 ## 技術棧與專案結構
